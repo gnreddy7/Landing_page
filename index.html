@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JustinLabs | SaaS • DevOps • Salesforce • Cybersecurity</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-secondary: #0f172a;
+      --card: rgba(15, 23, 42, 0.75);
+      --glass: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.12);
+      --primary: #00d4ff;
+      --primary-dark: #0ea5e9;
+      --secondary: #8b5cf6;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #ffffff;
+      --muted: #94a3b8;
+      --shadow: 0 10px 40px rgba(0,0,0,0.45);
+      --radius: 22px;
+      --transition: all 0.35s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top right, rgba(139,92,246,0.18), transparent 20%),
+                  radial-gradient(circle at bottom left, rgba(0,212,255,0.15), transparent 25%),
+                  var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    body::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--primary), var(--secondary));
+      border-radius: 10px;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: auto;
+    }
+
+    .blur-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      z-index: -1;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: #00d4ff;
+      top: 100px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 260px;
+      height: 260px;
+      background: #8b5cf6;
+      top: 600px;
+      right: -80px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(20px); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(18px);
+      background: rgba(5,8,22,0.75);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 0.9rem 1.6rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,212,255,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,212,255,0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-3px);
+    }
+
+    .hero {
+      padding: 7rem 0 5rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 6vw, 5.6rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -3px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,212,255,0.4);
+    }
+
+    .stat-card h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .dashboard {
+      background: linear-gradient(145deg, rgba(15,23,42,0.9), rgba(15,23,42,0.6));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dashboard::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.08), transparent, rgba(139,92,246,0.08));
+      pointer-events: none;
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+      70% { box-shadow: 0 0 0 14px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.3rem;
+      border-radius: 18px;
+    }
+
+    .mini-card h4 {
+      margin-bottom: 0.7rem;
+      color: #e2e8f0;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 30px;
+      overflow: hidden;
+      margin-top: 0.8rem;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      animation: loadBar 3s ease infinite alternate;
+    }
+
+    @keyframes loadBar {
+      from { width: 60%; }
+      to { width: 95%; }
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      margin-bottom: 1rem;
+      letter-spacing: -2px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0,212,255,0.4);
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(139,92,246,0.15));
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      margin-bottom: 1.3rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tag {
+      padding: 0.4rem 0.8rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 30px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-box {
+      padding: 2rem;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: var(--transition);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .feature-box h4 {
+      margin: 1rem 0;
+      font-size: 1.2rem;
+    }
+
+    .feature-box p {
+      color: var(--muted);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .pricing-card {
+      padding: 2.5rem;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .pricing-card.popular {
+      border: 1px solid rgba(0,212,255,0.45);
+      transform: scale(1.03);
+      box-shadow: 0 20px 60px rgba(0,212,255,0.15);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 0.45rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 900;
+      margin: 1rem 0;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 2rem 0;
+    }
+
+    .pricing-card li {
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(139,92,246,0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 36px;
+      padding: 4rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta h2 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: auto auto 2rem;
+    }
+
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        position: absolute;
+        top: 90px;
+        right: 5%;
+        width: 260px;
+        background: rgba(15,23,42,0.95);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        flex-direction: column;
+        padding: 2rem;
+        transform: translateY(-20px);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      .nav-links.active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: all;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero-stats,
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 5rem;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .cta {
+        padding: 3rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blur-orb orb-1"></div>
+  <div class="blur-orb orb-2"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Justin<span>Labs</span></div>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#services">Services</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+          <a href="#" class="btn btn-primary">Start Free Trial</a>
+        </div>
+
+        <div class="menu-btn" id="menuBtn">☰</div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <h1>
+          Secure <span>SaaS</span><br>
+          Infrastructure for the
+          Modern Enterprise.
+        </h1>
+
+        <p>
+          We engineer enterprise SaaS applications, Salesforce ecosystems, DevOps automation pipelines, cloud-native infrastructure, and AI-powered cybersecurity operations with real-time architecture intelligence for global organizations.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Launch Your Platform</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <h2>99.99%</h2>
+            <p>Cloud Uptime</p>
+          </div>
+
+          <div class="stat-card">
+            <h2>24/7</h2>
+            <p>Threat Monitoring</p>
+          </div>
+
+          <div class="stat-card">
+            <h2>300+</h2>
+            <p>Enterprise Clients</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard reveal">
+        <div class="dashboard-top">
+          <div>
+            <h3>Global Security Operations</h3>
+            <p style="color: var(--muted)">Real-time cloud infrastructure insights</p>
+          </div>
+
+          <div class="status">
+            <span class="pulse"></span>
+            Systems Operational
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="mini-card">
+            <h4>CI/CD Pipeline</h4>
+            <p>Deployment automation across Kubernetes clusters.</p>
+            <div class="progress"><span></span></div>
+          </div>
+
+          <div class="mini-card">
+            <h4>Threat Detection</h4>
+            <p>AI-powered security analysis and anomaly monitoring.</p>
+            <div class="progress"><span></span></div>
+          </div>
+
+          <div class="mini-card">
+            <h4>Cloud Infrastructure</h4>
+            <p>AWS, Azure, GCP hybrid architecture scaling globally.</p>
+            <div class="progress"><span></span></div>
+          </div>
+
+          <div class="mini-card">
+            <h4>Observability</h4>
+            <p>Prometheus, Grafana and ELK-based monitoring stack.</p>
+            <div class="progress"><span></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Enterprise Technology Services</h2>
+        <p>
+          End-to-end SaaS engineering, DevOps automation, cloud operations,
+          cybersecurity infrastructure and scalable digital transformation.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="icon">☁️</div>
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" alt="Cloud SaaS" style="width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom:1.2rem;">
+          <h3>SaaS Platform Engineering</h3>
+          <p>
+            Build enterprise-grade multi-tenant SaaS applications with microservices, API gateways,
+            scalable backend systems and AI-powered automation.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Microservices</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Cloud Native</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">⚙️</div>
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop" alt="DevOps Infrastructure" style="width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom:1.2rem;">
+          <h3>DevOps & Platform Engineering</h3>
+          <p>
+            Automate CI/CD pipelines, GitOps workflows, Infrastructure as Code,
+            Kubernetes orchestration and enterprise deployment systems.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Terraform</span>
+            <span class="tag">Kubernetes</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">☁️</div>
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Salesforce CRM" style="width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom:1.2rem;">
+          <h3>Salesforce Solutions</h3>
+          <p>
+            Deliver Salesforce CRM implementation, Lightning applications,
+            workflow automation, integrations and customer intelligence systems.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Sales Cloud</span>
+            <span class="tag">Lightning</span>
+            <span class="tag">CRM Automation</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">🛡️</div>
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop" alt="Cybersecurity" style="width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom:1.2rem;">
+          <h3>Cybersecurity Operations</h3>
+          <p>
+            Real-time SOC monitoring, SIEM intelligence, zero trust security,
+            vulnerability scanning and enterprise cloud protection.
+          </p>
+
+          <div class="tags">
+            <span class="tag">SOC</span>
+            <span class="tag">SIEM</span>
+            <span class="tag">Zero Trust</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">🏗️</div>
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Architecture" style="width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom:1.2rem;">
+          <h3>Realtime Development Architectures</h3>
+          <p>
+            Design enterprise architectures using Kubernetes, event-driven systems,
+            service meshes, hybrid cloud and AI-driven observability.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Event Driven</span>
+            <span class="tag">Service Mesh</span>
+            <span class="tag">Hybrid Cloud</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">📊</div>
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="Monitoring" style="width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom:1.2rem;">
+          <h3>Realtime Monitoring & Analytics</h3>
+          <p>
+            End-to-end observability with Grafana, Prometheus, ELK Stack,
+            distributed tracing and AI-powered analytics dashboards.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Grafana</span>
+            <span class="tag">ELK Stack</span>
+            <span class="tag">AI Analytics</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">☁️</div>
+          <h3>SaaS Platform Engineering</h3>
+          <p>
+            Design and deploy scalable multi-tenant SaaS applications with high availability,
+            microservices, APIs and enterprise authentication systems.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Multi-Tenant</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Scalability</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">⚙️</div>
+          <h3>DevOps & Automation</h3>
+          <p>
+            Build CI/CD pipelines, Kubernetes clusters, Infrastructure as Code,
+            automated testing and GitOps workflows.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Terraform</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">🛡️</div>
+          <h3>Cybersecurity Operations</h3>
+          <p>
+            Enterprise-grade security operations including SIEM, SOC monitoring,
+            vulnerability management and cloud security hardening.
+          </p>
+
+          <div class="tags">
+            <span class="tag">SIEM</span>
+            <span class="tag">SOC</span>
+            <span class="tag">IAM</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">📊</div>
+          <h3>Cloud Monitoring</h3>
+          <p>
+            Real-time observability, infrastructure metrics, centralized logging,
+            incident response and performance optimization.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Grafana</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">ELK Stack</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">🤖</div>
+          <h3>AI Security Intelligence</h3>
+          <p>
+            AI-driven threat intelligence systems, behavior analytics and predictive
+            security automation for enterprises.
+          </p>
+
+          <div class="tags">
+            <span class="tag">AI Security</span>
+            <span class="tag">Threat Intel</span>
+            <span class="tag">Automation</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">🌐</div>
+          <h3>Hybrid Cloud Architecture</h3>
+          <p>
+            Build resilient hybrid and multi-cloud infrastructure across AWS,
+            Azure and Google Cloud platforms.
+          </p>
+
+          <div class="tags">
+            <span class="tag">AWS</span>
+            <span class="tag">Azure</span>
+            <span class="tag">GCP</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Built for Scale, Security & Speed</h2>
+        <p>
+          Enterprise-grade capabilities engineered for modern organizations and digital infrastructure.
+        </p>
+      </div>
+
+      <div class="features">
+
+        <div class="feature-box reveal">
+          <div class="icon">🚀</div>
+          <h4>Ultra Fast Deployments</h4>
+          <p>
+            Accelerate software delivery using advanced CI/CD workflows, Kubernetes orchestration and GitOps automation.
+          </p>
+        </div>
+
+        <div class="feature-box reveal">
+          <div class="icon">🔐</div>
+          <h4>Zero Trust Security</h4>
+          <p>
+            Enforce enterprise-level access control, MFA, identity security and network segmentation strategies.
+          </p>
+        </div>
+
+        <div class="feature-box reveal">
+          <div class="icon">📈</div>
+          <h4>Auto Scaling Infrastructure</h4>
+          <p>
+            Dynamically scale applications and workloads based on traffic, performance and business demand.
+          </p>
+        </div>
+
+        <div class="feature-box reveal">
+          <div class="icon">⚡</div>
+          <h4>High Availability</h4>
+          <p>
+            Ensure 99.99% uptime with load balancing, disaster recovery and globally distributed infrastructure.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Flexible Enterprise Pricing</h2>
+        <p>
+          Optimized plans for startups, scaling businesses and enterprise-grade operations.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="pricing-card reveal">
+          <h3>Startup</h3>
+          <div class="price">$49<span>/month</span></div>
+
+          <ul>
+            <li>✔ SaaS Hosting</li>
+            <li>✔ Basic CI/CD</li>
+            <li>✔ Cloud Monitoring</li>
+            <li>✔ SSL Security</li>
+          </ul>
+
+          <a href="#" class="btn btn-outline" style="width:100%">Get Started</a>
+        </div>
+
+        <div class="pricing-card popular reveal">
+          <div class="badge">MOST POPULAR</div>
+
+          <h3>Enterprise</h3>
+          <div class="price">$199<span>/month</span></div>
+
+          <ul>
+            <li>✔ Kubernetes Infrastructure</li>
+            <li>✔ Enterprise DevOps</li>
+            <li>✔ 24/7 Security Operations</li>
+            <li>✔ SIEM + Threat Detection</li>
+            <li>✔ Hybrid Cloud Support</li>
+          </ul>
+
+          <a href="#" class="btn btn-primary" style="width:100%">Scale Now</a>
+        </div>
+
+        <div class="pricing-card reveal">
+          <h3>Global Enterprise</h3>
+          <div class="price">Custom</div>
+
+          <ul>
+            <li>✔ Dedicated Cloud Architecture</li>
+            <li>✔ AI Security Intelligence</li>
+            <li>✔ Multi-region Deployments</li>
+            <li>✔ Compliance & Governance</li>
+            <li>✔ Dedicated Security Team</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-outline" style="width:100%">Contact Sales</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta reveal">
+        <h2>Transform Your Infrastructure Today</h2>
+
+        <p>
+          Build scalable SaaS platforms, automate operations with DevOps,
+          and secure your enterprise infrastructure with advanced cybersecurity operations.
+        </p>
+
+        <div class="hero-actions" style="justify-content:center">
+          <a href="#" class="btn btn-primary">Schedule Demo</a>
+          <a href="#" class="btn btn-outline">Talk to Architects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 NovaStack Technologies • SaaS • DevOps • Cybersecurity • Cloud Operations
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+      const windowHeight = window.innerHeight;
+
+      revealElements.forEach((element) => {
+        const elementTop = element.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+          element.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Dynamic numbers animation
+    const stats = document.querySelectorAll('.stat-card h2');
+
+    stats.forEach(stat => {
+      stat.addEventListener('mouseenter', () => {
+        stat.style.transform = 'scale(1.08)';
+      });
+
+      stat.addEventListener('mouseleave', () => {
+        stat.style.transform = 'scale(1)';
+      });
+    });
+
+    // Navbar background effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+
+      if (window.scrollY > 50) {
+        header.style.background = 'rgba(5, 8, 22, 0.92)';
+      } else {
+        header.style.background = 'rgba(5, 8, 22, 0.75)';
+      }
+    });
+  </script>
+
+</body>
+</html>
